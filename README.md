@@ -1,75 +1,57 @@
-# React + TypeScript + Vite
+# StayFinder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A production-quality apartment booking web application — curated stays, seamless booking, and an admin dashboard for managing reservations.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + TypeScript + Vite
+- Tailwind CSS v4 + shadcn-style UI
+- React Router, Zustand, Framer Motion, Sonner
+- React Hook Form + Zod
+- TanStack Table, react-day-picker, Lucide Icons
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open [http://localhost:5173](http://localhost:5173).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Typecheck and production build |
+| `npm run preview` | Preview production build |
+| `npm run lint` | Run ESLint |
 
+## Features
+
+- **Home** — hero search, destinations, popular apartments, benefits, testimonials
+- **Search** — filters (price, rating, guests, type), sorting, empty/loading states
+- **Apartment details** — gallery, amenities, host, reviews, booking form
+- **Booking** — Zod-validated form, booking number, localStorage persistence
+- **Admin** — protected dashboard with stats, searchable/sortable bookings table, status updates
+
+## Admin credentials
+
+- Email: `admin@mail.com`
+- Password: `Pa55word`
+
+## Project structure
+
+```
+src/
+  app/           # Router
+  components/    # UI + layout + shared
+  features/      # Domain features (search, apartments, booking, admin)
+  pages/         # Route pages
+  data/          # Fake apartment data
+  store/         # Zustand stores
+  services/      # Filtering logic
+  lib/           # Utils + validation
+  types/         # Shared TypeScript types
 ```
